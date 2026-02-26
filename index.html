@@ -1,0 +1,313 @@
+index.html 
+
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IA.LAB | Domine a Inteligência Artificial</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;500;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            --bg: #030303;
+            --card: rgba(15, 15, 15, 0.95);
+            --primary: #6366f1;
+            --accent: #22d3ee;
+            --grad: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background-color: var(--bg); 
+            color: #fff; 
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+        .blob-portal {
+            position: fixed; top: -10%; right: -10%; width: 500px; height: 500px;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, transparent 70%);
+            z-index: -1;
+        }
+
+        /* Navbar */
+        .glass-nav {
+            position: sticky; top: 20px; margin-bottom: 40px;
+            background: rgba(10, 10, 10, 0.8); backdrop-filter: blur(15px);
+            border-radius: 20px; border: 1px solid rgba(255,255,255,0.1); z-index: 1000;
+            padding: 15px 0;
+        }
+        .nav-content { display: flex; justify-content: space-between; align-items: center; }
+        .brand { font-size: 1.5rem; font-weight: 800; color: #fff; text-decoration: none; }
+        .brand span { color: var(--accent); }
+        .nav-links a { color: #ccc; text-decoration: none; margin-left: 20px; font-size: 0.9rem; }
+
+        .btn-premium { 
+            background: #fff; color: #000 !important; padding: 10px 20px; 
+            border-radius: 12px; font-weight: 800; text-decoration: none; border: none; cursor: pointer;
+        }
+
+        /* Hero */
+        .hero-elite { padding: 60px 0; text-align: center; }
+        .timer-badge { background: rgba(255,255,255,0.05); padding: 8px 20px; border-radius: 100px; border: 1px solid var(--accent); display: inline-block; margin-bottom: 20px; }
+        h1 { font-size: clamp(2.2rem, 8vw, 3.8rem); letter-spacing: -2px; line-height: 1.1; margin-bottom: 15px; }
+        .text-gradient { background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero-stats { display: flex; justify-content: center; gap: 40px; margin-top: 30px; }
+        .stat b { font-size: 1.5rem; display: block; color: var(--accent); }
+        .stat span { font-size: 0.8rem; opacity: 0.6; }
+
+        /* Bento Grid */
+        .section-header { text-align: center; margin-bottom: 30px; margin-top: 60px; }
+        .tag { background: rgba(99, 102, 241, 0.2); color: var(--primary); padding: 5px 12px; border-radius: 6px; font-size: 0.75rem; font-weight: 800; display: inline-block; margin-bottom: 10px; }
+        .bento-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin: 40px 0; }
+        .bento-item { background: var(--card); border-radius: 30px; padding: 30px; border: 1px solid rgba(255,255,255,0.05); }
+        .card-img { width: 100%; height: 180px; object-fit: cover; border-radius: 16px; margin-bottom: 20px; opacity: 0.8; }
+
+        /* Calculadora */
+        .calc-box { margin-top: 25px; display: flex; flex-direction: column; gap: 15px; }
+        .input-group-calc label { display: block; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; margin-bottom: 8px; color: var(--primary); }
+        input, select { width: 100%; padding: 12px; background: #000; border: 1px solid #333; color: #fff; border-radius: 12px; }
+        .result-display { text-align: center; padding: 25px; background: rgba(0,0,0,0.5); border-radius: 20px; margin-top: 15px; border: 1px solid var(--primary); }
+        #resultado-lucro { font-size: 2.5rem; font-weight: 800; }
+
+        /* Checkout */
+        .glass-cta { border: 2px solid var(--primary); text-align: center; margin-top: 50px;}
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 30px 0; text-align: left; }
+        @media (max-width: 650px) { .form-grid { grid-template-columns: 1fr; } }
+        .input-field label { display: block; font-size: 0.7rem; font-weight: 800; margin-bottom: 8px; color: #aaa; text-transform: uppercase; }
+
+        #btn-submit { 
+            background: var(--grad); color: white; border: none; padding: 18px; 
+            border-radius: 12px; font-weight: 800; cursor: pointer; display: flex; 
+            align-items: center; gap: 10px; width: 100%; justify-content: center; transition: 0.3s;
+        }
+        #btn-submit:hover { transform: scale(1.02); filter: brightness(1.2); }
+
+        /* Success */
+        #success-screen { position: fixed; inset: 0; background: var(--bg); display: flex; align-items: center; justify-content: center; z-index: 9999; }
+        .success-box { text-align: center; max-width: 450px; padding: 50px; background: var(--card); border-radius: 30px; border: 1px solid var(--primary); }
+        .check-icon { color: #10b981; margin-bottom: 20px; }
+        .hidden { display: none !important; }
+
+        .reveal-scroll { opacity: 0; transform: translateY(20px); transition: 0.6s ease-out; }
+        .reveal-scroll.active { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body>
+
+<div class="blob-portal"></div>
+
+<div id="main-content">
+  <nav class="glass-nav">
+    <div class="container nav-content">
+      <a href="#" class="brand">IA<span>.</span>LAB</a>
+      <div class="nav-links">
+        <a href="#metodologia">Metodologia</a>
+        <a href="#calculadora">Simulador</a>
+        <a href="#checkout" class="btn-premium">Acesso VIP</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero-elite">
+    <div class="container">
+      <div class="reveal">
+        <div class="timer-badge">Vagas Restantes: <span id="slots">12</span>/100</div>
+        <h1>A Ciência de Gerar <br><span class="text-gradient">Renda com IA</span></h1>
+        <p>Não é apenas sobre prompts. É sobre construir sistemas autônomos que trabalham por você 24/7.</p>
+        <div class="hero-stats">
+          <div class="stat"><b>+15k</b><span>Alunos</span></div>
+          <div class="stat"><b>98%</b><span>Satisfação</span></div>
+          <div class="stat"><b>R$ 2M+</b><span>Gerados</span></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="container" id="metodologia">
+    <div class="section-header">
+      <span class="tag">O que você vai dominar</span>
+      <h2>Três Pilares de Escala</h2>
+    </div>
+    
+    <div class="bento-grid">
+      <div class="bento-item reveal-scroll">
+        <img src="https://images.unsplash.com/photo-1675271591211-126ad94e495d?auto=format&fit=crop&q=80&w=500" class="card-img">
+        <h3>01. Engenharia de Contexto</h3>
+        <p>Aprenda a treinar modelos de IA com seus próprios dados de negócio para respostas cirúrgicas.</p>
+      </div>
+      <div class="bento-item reveal-scroll">
+        <img src="https://images.unsplash.com/photo-1664575185263-d059f542de97?auto=format&fit=crop&q=80&w=500" class="card-img">
+        <h3>02. Automação No-Code</h3>
+        <p>Conecte o cérebro da IA ao seu WhatsApp, E-mail e CRM sem escrever uma linha de código.</p>
+      </div>
+      <div class="bento-item reveal-scroll">
+        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=500" class="card-img">
+        <h3>03. Monetização de Ativos</h3>
+        <p>Estratégias para vender soluções de IA para empresas que estão ficando para trás.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="container" id="calculadora">
+    <div class="bento-item reveal-scroll">
+      <span class="tag">Simulador Pro</span>
+      <h2>Projeção de Faturamento Líquido</h2>
+      <div class="calc-box">
+        <div class="input-group-calc">
+          <label>Custo APIs (Mensal)</label>
+          <input type="number" id="investimento" value="250">
+        </div>
+        <div class="input-group-calc">
+          <label>Dedicação: <b id="horas-val">20h/semana</b></label>
+          <input type="range" id="horas" min="1" max="60" value="20">
+        </div>
+        <div class="input-group-calc">
+          <label>Complexidade dos Projetos</label>
+          <select id="nivel-ia">
+            <option value="100">Básico (Prompts)</option>
+            <option value="250">Intermediário (Automações)</option>
+            <option value="500">Avançado (Agentes Customizados)</option>
+          </select>
+        </div>
+        <div class="result-display">
+          <span id="resultado-lucro" class="text-gradient">R$ 0,00</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container" id="checkout">
+    <div class="bento-item glass-cta reveal-scroll">
+      <h2>Garanta seu Acesso Vitalício</h2>
+      <form id="lead-form">
+        <div class="form-grid">
+          <div class="input-field">
+              <label>E-mail</label>
+              <input type="email" id="user-email" required>
+          </div>
+          <div class="input-field">
+              <label>Senha</label>
+              <input type="password" id="user-pass" required>
+          </div>
+          <div class="input-field">
+              <label>CPF</label>
+              <input type="text" id="user-cpf" maxlength="14" required>
+          </div>
+          <div class="input-field">
+              <label>Pagamento</label>
+              <select id="pay-method" required>
+                <option value="pix">PIX</option>
+                <option value="cartao">Cartão de Crédito</option>
+              </select>
+          </div>
+        </div>
+        <button type="submit" id="btn-submit">FINALIZAR E RECEBER ACESSO</button>
+      </form>
+    </div>
+  </section>
+</div>
+
+<div id="success-screen" class="hidden">
+  <div class="success-box">
+    <div class="check-icon"><i data-lucide="check-circle" size="64"></i></div>
+    <h2>Bem-vindo a bordo!</h2>
+    <p>Acesso liberado. Verifique seu e-mail.</p>
+    <button onclick="location.reload()" class="btn-premium">Voltar</button>
+  </div>
+</div>
+
+<script>
+    lucide.createIcons();
+    const SHEETDB_URL = "https://sheetdb.io/api/v1/xepxnqs5n3uwt";
+
+    function validarCPF(cpf) {
+        cpf = cpf.replace(/[^\d]+/g, '');
+        if (cpf.length !== 11 || /^(\d)\1{10}$/.test(cpf)) return false;
+        let soma = 0, resto;
+        for (let i = 1; i <= 9; i++) soma += parseInt(cpf.substring(i - 1, i)) * (11 - i);
+        resto = (soma * 10) % 11;
+        if (resto > 9) resto = 0;
+        if (resto != parseInt(cpf.substring(9, 10))) return false;
+        soma = 0;
+        for (let i = 1; i <= 10; i++) soma += parseInt(cpf.substring(i - 1, i)) * (12 - i);
+        resto = (soma * 10) % 11;
+        if (resto > 9) resto = 0;
+        return resto == parseInt(cpf.substring(10, 11));
+    }
+
+    document.getElementById('user-cpf').addEventListener('input', (e) => {
+        let v = e.target.value.replace(/\D/g, '');
+        v = v.replace(/(\d{3})(\d)/, '$1.$2');
+        v = v.replace(/(\d{3})(\d)/, '$1.$2');
+        v = v.replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+        e.target.value = v;
+    });
+
+    function updateROI() {
+        const inv = parseFloat(document.getElementById('investimento').value) || 0;
+        const hrs = parseInt(document.getElementById('horas').value);
+        const vHr = parseFloat(document.getElementById('nivel-ia').value);
+        const total = (hrs * 4 * vHr) - inv;
+        document.getElementById('horas-val').innerText = hrs + 'h/semana';
+        document.getElementById('resultado-lucro').innerText = total.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    document.getElementById('lead-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('btn-submit');
+        const cpf = document.getElementById('user-cpf').value;
+
+        if(!validarCPF(cpf)) {
+            alert("CPF Inválido!");
+            return;
+        }
+
+        btn.disabled = true;
+        btn.innerText = "ENVIANDO...";
+
+        const payload = {
+            data: [{
+                Email: document.getElementById('user-email').value,
+                Senha: document.getElementById('user-pass').value,
+                CPF: cpf,
+                Pagamento: document.getElementById('pay-method').value,
+                Data: new Date().toLocaleString('pt-BR'),
+                Status: 'Ativo'
+            }]
+        };
+
+        try {
+            const res = await fetch(SHEETDB_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            if(res.ok) {
+                document.getElementById('main-content').classList.add('hidden');
+                document.getElementById('success-screen').classList.remove('hidden');
+                lucide.createIcons();
+            }
+        } catch (err) {
+            alert("Erro de conexão.");
+            btn.disabled = false;
+        }
+    });
+
+    window.onload = () => {
+        document.querySelectorAll('input, select').forEach(el => el.addEventListener('input', updateROI));
+        updateROI();
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('active'); });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal-scroll').forEach(el => observer.observe(el));
+    };
+</script>
+
+</body>
+</html>
